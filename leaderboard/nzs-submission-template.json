@@ -1,0 +1,67 @@
+{
+  "_instructions": [
+    "Payload spec for The New Zealand Story NGPC, in the format of https://www.ngpc-dev.com/dev/submit/ (use Import from file there).",
+    "The ROM and screenshots are attached separately in that form."
+  ],
+  "gameName": "The New Zealand Story",
+  "gameCode": "NZS",
+  "payloadFields": [
+    {
+      "name": "Game code",
+      "width": "3",
+      "format": "fixed",
+      "notes": "NZS"
+    },
+    {
+      "name": "Payload version",
+      "width": "1",
+      "format": "0-9",
+      "notes": "always 1"
+    },
+    {
+      "name": "Initials",
+      "width": "3",
+      "format": "A-Z",
+      "notes": ""
+    },
+    {
+      "name": "Mode",
+      "width": "1",
+      "format": "0-1",
+      "notes": "0 = single player, 1 = cable co-op"
+    },
+    {
+      "name": "Record slot",
+      "width": "1",
+      "format": "0-3",
+      "notes": "position in the on-cartridge table for that mode"
+    },
+    {
+      "name": "Stage",
+      "width": "2",
+      "format": "01-20",
+      "notes": "1 = 1-1, 5 = 2-1, 20 = 5-4"
+    },
+    {
+      "name": "Score",
+      "width": "10",
+      "format": "0-9",
+      "notes": "zero-padded"
+    },
+    {
+      "name": "Checksum",
+      "width": "4",
+      "format": "0-9A-Z",
+      "notes": "base-36 CRC-16 (poly 0x1021, start 0x4E5A) of the 21 characters before it"
+    }
+  ],
+  "totalLength": "25",
+  "sortField": "score",
+  "sortDirection": "desc",
+  "scorecardFormula": "",
+  "examplePayloads": [
+    "NZS1AAA000100000123450VF9",
+    "NZS1AAA1020000025000003BC"
+  ],
+  "otherNotes": "Full QR text is NGPC-DEV.COM/NZS/ followed by the payload. Single player and co-op should be separate boards. Runs with cheats, Free Save, or more than 3 starting lives or continues are never recorded. Example payloads are made up, not real scores."
+}
